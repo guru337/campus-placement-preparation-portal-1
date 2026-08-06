@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | Campus Placement Preparation Portal</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/responsive.css" />
+</head>
+<body>
+  <!-- Header -->
+  <div id="header-mount"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <div id="sidebar-mount"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="page-container">
+        
+        <!-- Welcome Header -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h1 class="text-2xl font-bold" id="welcome-title">Good Morning, Student! 👋</h1>
+            <p class="text-muted text-sm">Here is your campus placement readiness and application overview.</p>
+          </div>
+          <a href="aptitude.html" class="btn btn-primary">Start Diagnostic Test →</a>
+        </div>
+
+        <!-- Top Section: Gauge & Quick Stats -->
+        <div class="grid grid-3 gap-6 mb-6" style="margin-bottom: 1.75rem;">
+          
+          <!-- Readiness Score Circular Gauge Card -->
+          <div class="card" style="display: flex; align-items: center; gap: 1.5rem;">
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 160 160">
+                <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                <circle class="gauge-fill" id="gauge-circle-fill" cx="80" cy="80" r="70" />
+              </svg>
+              <div class="gauge-text">
+                <div class="text-2xl font-bold text-brand" id="gauge-percentage">0%</div>
+                <div class="text-xs text-muted font-medium">Readiness</div>
+              </div>
+            </div>
+            <div>
+              <span class="badge badge-success mb-2">High Potential</span>
+              <h3 class="font-bold text-lg mb-1">Placement Readiness Index</h3>
+              <p class="text-xs text-secondary mb-3">Calculated dynamically across Aptitude, Coding, and AI Mock Interviews.</p>
+              <a href="analytics.html" class="text-brand font-semibold text-xs">View Breakdown & Logs →</a>
+            </div>
+          </div>
+
+          <!-- Quick Stats Grid (2x2 inside 2 columns) -->
+          <div style="grid-column: span 2; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="card stat-card">
+              <div>
+                <div class="text-xs text-muted font-semibold uppercase">Tests Attempted</div>
+                <div class="text-2xl font-bold mt-1" id="stat-tests">0</div>
+                <div class="text-xs text-success font-medium mt-1">↑ +2 this week</div>
+              </div>
+              <div class="stat-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card stat-card">
+              <div>
+                <div class="text-xs text-muted font-semibold uppercase">Coding Solved</div>
+                <div class="text-2xl font-bold mt-1" id="stat-coding">0</div>
+                <div class="text-xs text-success font-medium mt-1">Top 15% in Batch</div>
+              </div>
+              <div class="stat-icon" style="background-color: var(--accent-success-bg); color: var(--accent-success);">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card stat-card">
+              <div>
+                <div class="text-xs text-muted font-semibold uppercase">AI Interview Rating</div>
+                <div class="text-2xl font-bold mt-1" id="stat-interview">0%</div>
+                <div class="text-xs text-brand font-medium mt-1">Soft Skills: Excellent</div>
+              </div>
+              <div class="stat-icon" style="background-color: var(--accent-info-bg); color: var(--accent-info);">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card stat-card">
+              <div>
+                <div class="text-xs text-muted font-semibold uppercase">Days Until Next Drive</div>
+                <div class="text-2xl font-bold mt-1" id="stat-days">18</div>
+                <div class="text-xs text-warning font-medium mt-1">Google & Amazon Drive</div>
+              </div>
+              <div class="stat-icon" style="background-color: var(--accent-warning-bg); color: var(--accent-warning);">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quick Jump Section Cards -->
+        <div style="margin-bottom: 2rem;">
+          <h2 class="text-lg font-bold mb-3">Quick Navigation Jump</h2>
+          <div class="grid grid-4 gap-4">
+            <a href="aptitude.html" class="card" style="text-decoration: none;">
+              <div class="font-bold text-primary mb-1">Aptitude Suite →</div>
+              <div class="text-xs text-muted">Quant, Logical & Verbal quizzes</div>
+            </a>
+            <a href="coding.html" class="card" style="text-decoration: none;">
+              <div class="font-bold text-primary mb-1">Coding Workspace →</div>
+              <div class="text-xs text-muted">Practice DSA in JS, Python, C++</div>
+            </a>
+            <a href="interview.html" class="card" style="text-decoration: none;">
+              <div class="font-bold text-primary mb-1">AI Mock Interview →</div>
+              <div class="text-xs text-muted">Voice recording & feedback</div>
+            </a>
+            <a href="analytics.html" class="card" style="text-decoration: none;">
+              <div class="font-bold text-primary mb-1">Performance Report →</div>
+              <div class="text-xs text-muted">Detailed logs and JSON export</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Active Campus Drives Table Section -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div>
+              <h2 class="text-lg font-bold">Upcoming Active Campus Drives</h2>
+              <p class="text-xs text-muted">Apply directly to registered corporate recruitment drives</p>
+            </div>
+            <span class="badge badge-brand">5 Active Drives</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Role Offered</th>
+                  <th>CTC Package</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="drives-table-body">
+                <!-- Dynamic rows rendered by dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/assets/js/app.js"></script>
+  <script type="module" src="/assets/js/navigation.js"></script>
+  <script type="module" src="/assets/js/dashboard.js"></script>
+</body>
+</html>

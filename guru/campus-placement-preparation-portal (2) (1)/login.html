@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | Campus Placement Preparation Portal</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/responsive.css" />
+</head>
+<body style="background-color: var(--bg-primary); display: flex; flex-direction: column; min-height: 100vh;">
+  <div id="header-mount"></div>
+
+  <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem;">
+    <div class="card" style="width: 100%; max-width: 440px; padding: 2rem;">
+      
+      <!-- Tab Switcher Header -->
+      <div style="display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+        <button id="tab-signin-btn" class="font-semibold" style="flex: 1; padding: 0.75rem; border-bottom: 2px solid var(--brand-primary); color: var(--brand-primary);">
+          Sign In
+        </button>
+        <button id="tab-signup-btn" class="font-semibold text-muted" style="flex: 1; padding: 0.75rem; border-bottom: 2px solid transparent;">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Demo Credentials Quick Fill Box -->
+      <div style="background-color: var(--brand-light); border: 1px solid var(--brand-border); padding: 0.875rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.375rem;">
+          <span class="font-semibold text-xs text-brand">💡 Quick Demo Login</span>
+          <button id="quick-demo-btn" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">Fill Credentials</button>
+        </div>
+        <div class="text-xs text-secondary">
+          <div><strong>Email:</strong> alex.rivera@university.edu</div>
+          <div><strong>Password:</strong> demo123</div>
+        </div>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signin-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">College Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="student@university.edu" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.875rem;">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="remember-me" style="accent-color: var(--brand-primary);" checked />
+            <span class="text-secondary">Remember Me</span>
+          </label>
+          <a href="#" class="text-brand font-medium text-xs">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full btn-lg">Sign In to Portal</button>
+      </form>
+
+      <!-- Sign Up Form (Hidden by default) -->
+      <form id="signup-form" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Student Name</label>
+          <input type="text" id="signup-name" class="form-control" placeholder="Alex Rivera" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-email">College Email Address</label>
+          <input type="email" id="signup-email" class="form-control" placeholder="student@university.edu" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-stuid">Student Roll/ID Number</label>
+          <input type="text" id="signup-stuid" class="form-control" placeholder="STU2025001" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Create Password</label>
+          <input type="password" id="signup-password" class="form-control" placeholder="At least 6 characters" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full btn-lg" style="margin-top: 0.5rem;">Create Account & Sign In</button>
+      </form>
+
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/app.js"></script>
+  <script type="module" src="/assets/js/navigation.js"></script>
+  <script type="module">
+    import { auth } from '/assets/js/auth.js';
+    import { showToast } from '/assets/js/app.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabSignIn = document.getElementById('tab-signin-btn');
+      const tabSignUp = document.getElementById('tab-signup-btn');
+      const formSignIn = document.getElementById('signin-form');
+      const formSignUp = document.getElementById('signup-form');
+      const quickDemoBtn = document.getElementById('quick-demo-btn');
+
+      // Tab Switcher
+      tabSignIn.addEventListener('click', () => {
+        formSignIn.style.display = 'block';
+        formSignUp.style.display = 'none';
+        tabSignIn.style.color = 'var(--brand-primary)';
+        tabSignIn.style.borderBottomColor = 'var(--brand-primary)';
+        tabSignUp.style.color = 'var(--text-muted)';
+        tabSignUp.style.borderBottomColor = 'transparent';
+      });
+
+      tabSignUp.addEventListener('click', () => {
+        formSignIn.style.display = 'none';
+        formSignUp.style.display = 'block';
+        tabSignUp.style.color = 'var(--brand-primary)';
+        tabSignUp.style.borderBottomColor = 'var(--brand-primary)';
+        tabSignIn.style.color = 'var(--text-muted)';
+        tabSignIn.style.borderBottomColor = 'transparent';
+      });
+
+      // Quick Demo Fill
+      quickDemoBtn.addEventListener('click', () => {
+        document.getElementById('login-email').value = 'alex.rivera@university.edu';
+        document.getElementById('login-password').value = 'demo123';
+        showToast('Demo credentials filled!', 'info', 1500);
+      });
+
+      // Handle Sign In Submit
+      formSignIn.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const email = document.getElementById('login-email').value;
+          const password = document.getElementById('login-password').value;
+          const remember = document.getElementById('remember-me').checked;
+
+          auth.login(email, password, remember);
+          showToast('Login Successful! Redirecting to Dashboard...', 'success', 2000);
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 500);
+        } catch (err) {
+          showToast(err.message, 'danger');
+        }
+      });
+
+      // Handle Sign Up Submit
+      formSignUp.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const name = document.getElementById('signup-name').value;
+          const email = document.getElementById('signup-email').value;
+          const stuid = document.getElementById('signup-stuid').value;
+          const password = document.getElementById('signup-password').value;
+
+          auth.register(name, email, stuid, password);
+          showToast('Account created successfully! Redirecting...', 'success', 2000);
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 500);
+        } catch (err) {
+          showToast(err.message, 'danger');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics & Results | Campus Placement Preparation Portal</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/responsive.css" />
+</head>
+<body>
+  <div id="header-mount"></div>
+
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+
+    <main class="main-content">
+      <div class="page-container">
+        
+        <!-- Header Controls -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h1 class="text-2xl font-bold">Analytics & Submission Logs</h1>
+            <p class="text-muted text-sm">Track your progress, view diagnostic charts, and download your placement readiness report.</p>
+          </div>
+
+          <button id="export-report-btn" class="btn btn-primary">📥 Download JSON Report</button>
+        </div>
+
+        <!-- Top Metrics Cards -->
+        <div class="grid grid-4 gap-4 mb-6">
+          <div class="card stat-card">
+            <div>
+              <div class="text-xs text-muted font-bold uppercase">Overall Readiness</div>
+              <div class="text-2xl font-extrabold text-brand mt-1" id="metric-overall">0%</div>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div>
+              <div class="text-xs text-muted font-bold uppercase">Aptitude Score</div>
+              <div class="text-2xl font-extrabold text-success mt-1" id="metric-aptitude">0%</div>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div>
+              <div class="text-xs text-muted font-bold uppercase">Coding Index</div>
+              <div class="text-2xl font-extrabold text-warning mt-1" id="metric-coding">0%</div>
+            </div>
+          </div>
+          <div class="card stat-card">
+            <div>
+              <div class="text-xs text-muted font-bold uppercase">Interview Score</div>
+              <div class="text-2xl font-extrabold text-info mt-1" id="metric-interview">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject Breakdown Bar Graph Card -->
+        <div class="card mb-6" style="padding: 1.5rem;">
+          <h2 class="text-lg font-bold mb-1">Subject-Wise Performance Breakdown</h2>
+          <p class="text-xs text-muted mb-4">Granular accuracy across Quantitative, Reasoning, Verbal, DSA, and Behavioral rounds.</p>
+          
+          <div id="subject-bar-chart">
+            <!-- Rendered by analytics.js -->
+          </div>
+        </div>
+
+        <!-- Test & Coding Submission Log Table -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div>
+              <h2 class="text-lg font-bold">Historical Test & Coding Submission Logs</h2>
+              <p class="text-xs text-muted">Complete record of tests taken and coding challenges completed.</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Assessment / Problem Name</th>
+                  <th>Result / Score</th>
+                  <th>Details & Runtime</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-log-table-body">
+                <!-- Rendered by analytics.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/assets/js/app.js"></script>
+  <script type="module" src="/assets/js/navigation.js"></script>
+  <script type="module" src="/assets/js/analytics.js"></script>
+</body>
+</html>
